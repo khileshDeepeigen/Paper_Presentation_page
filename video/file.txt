@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Learning Massively Multitask World Models for Continuous Control — Replica</title>
+    <link rel="stylesheet" href="./styles.css">
+</head>
+
+<body>
+    <div class="wrap">
+
+        <header style="text-align:center; margin-top:20px;">
+            <div style="margin-bottom:10px;"><a href="#" style="color:#0b76d1; text-decoration:none; font-size:14px;">🏠
+                    More research</a></div>
+
+            <img src="./images/newt.png" alt="Newt Mascot" style="width:120px; margin:10px auto; display:block;" />
+
+            <h1 style="font-size:32px; font-weight:600; margin:10px 0;">Learning Massively Multitask World Models for
+                Continuous Control</h1>
+
+            <div class="authors" style="font-size:18px; margin:6px 0;">
+                <a href="#">Nicklas Hansen</a>,
+                <a href="#">Hao Su*</a>,
+                <a href="#">Xiaolong Wang*</a>
+            </div>
+
+            <div class="small" style="margin-top:4px;">UC San Diego</div>
+            <div class="small" style="margin-top:4px; font-size:12px;">*Equal advising</div>
+
+            <div class="links" style="justify-content:center; margin-top:18px;">
+                <a href="#" style="display:flex; align-items:center; gap:6px;"><span>📄</span>Paper</a>
+                <a href="#" style="display:flex; align-items:center; gap:6px;"><span>💻</span>Slides</a>
+                <a href="#" style="display:flex; align-items:center; gap:6px;"><span>🧠</span>Code</a>
+                <a href="#" style="display:flex; align-items:center; gap:6px;"><span>⚙️</span>Checkpoints</a>
+                <a href="#" style="display:flex; align-items:center; gap:6px;"><span>🎞️</span>Demos</a>
+            </div>
+        </header>
+
+        <main>
+            <section id="abstract">
+                <h2>Abstract</h2>
+                <div class="paper-block">
+                    <p>General-purpose control demands agents that act across many tasks and embodiments, yet research
+                        on reinforcement learning (RL) for continuous control remains dominated by single-task or
+                        offline regimens, reinforcing a view that online RL does not scale. Inspired by the foundation
+                        model recipe (large-scale pretraining followed by light RL) we ask whether a single agent can be
+                        trained on hundreds of tasks with online interaction.</p>
+
+                    <p>To accelerate research in this direction, we introduce a new benchmark with 200 diverse tasks
+                        spanning many domains and embodiments, each with language instructions, demonstrations, and
+                        optionally image observations. We then present Newt, a language-conditioned multitask world
+                        model that is first pretrained on demonstrations to acquire task-aware representations and
+                        action priors, and then jointly optimized with online interaction across all tasks.</p>
+
+                    <p>Experiments show that Newt yields better multitask performance and data-efficiency than a set of
+                        strong baselines, exhibits strong open-loop control, and enables rapid adaptation to unseen
+                        tasks. We release our environments, demonstrations, code for training and evaluation, as well as
+                        200+ checkpoints.</p>
+                </div>
+            </section>
+
+            <section id="environments">
+                <h2>Brand-New Environments</h2>
+                <p><strong>MiniArcade.</strong> As part of MMBench, we release a suite of brand-new environments which
+                    we dub MiniArcade. All tasks have well-defined observations, actions, and rewards, and come with
+                    demonstrations and language instructions.</p>
+            </section>
+
+            <section id="newt">
+                <h2>Newt: A Massively Multitask World Model</h2>
+                <p><strong>Method.</strong> Our agent iteratively collects data via multitask environment interaction,
+                    and optimizes its world model on the collected data. The world model takes a state vector, language
+                    instruction, and optionally RGB observations as input, and outputs actions via planning.</p>
+            </section>
+
+            <section id="benchmarking">
+                <h2>Benchmarking</h2>
+                <p>Massively multitask RL. Average score when training a single state-based agent via online interaction
+                    on all 200 tasks from MMBench. Newt compares favorably to a set of strong baselines including
+                    behavior cloning, PPO, and FastTD3. Score is normalized to [0, 1] for each task.</p>
+
+                <p>Per-domain performance. Average score of the same massively multitask agents as previously, but with
+                    scores separated by task domain. Our results demonstrate that Newt is more data-efficient and
+                    achieves a higher overall performance compared to PPO and FastTD3. However, rate of improvement with
+                    RL varies by domain. Developing methods that yield more consistent improvement across tasks will be
+                    important for the next generation of large-scale RL methods.</p>
+            </section>
+
+            <section id="openloop">
+                <h2>Open-Loop Control</h2>
+                <p><strong>Capabilities.</strong> Our multitask world model exhibits strong open-loop control. It is
+                    capable of planning of up to 48 consecutive timesteps and perform a variety of (seen) tasks without
+                    any environment feedback.</p>
+            </section>
+
+            <section id="paper">
+                <h2>Paper</h2>
+                <div class="paper-block">
+                    <p><strong>Learning Massively Multitask World Models for Continuous Control</strong><br>Nicklas
+                        Hansen, Hao Su, Xiaolong Wang</p>
+                    <p><a href="https://arxiv.org/abs/2511.19584" target="_blank" rel="noopener">View on arXiv (43
+                            pages)</a></p>
+                </div>
+            </section>
+
+            <section id="citation">
+                <h2>Citation</h2>
+                <pre class="small">@misc{Hansen2025Newt,
+  title={Learning Massively Multitask World Models for Continuous Control},
+  author={Nicklas Hansen and Hao Su and Xiaolong Wang},
+  year={2025},
+  eprint={2511.19584},
+  archivePrefix={arXiv},
+  primaryClass={cs.LG},
+  url={https://arxiv.org/abs/2511.19584},
+}</pre>
+            </section>
+
+            <a class="return-top" href="#top">Return to top ↑</a>
+
+        </main>
+
+        <footer>
+            <p>Website based on <a href="https://www.tdmpc2.com" target="_blank" rel="noopener">TD-MPC2</a> and <a
+                    href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a>.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Smooth scroll for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                e.preventDefault();
+                const id = a.getAttribute('href').slice(1);
+                const target = id ? document.getElementById(id) : document.documentElement;
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+
+</html>
+
+
+    :root{--maxw:900px;--accent:#0b76d1;--muted:#666}
+    html,body{height:100%;margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:#fff;color:#111}
+    .wrap{max-width:var(--maxw);margin:40px auto;padding:24px}
+    .topbar{display:flex;justify-content:flex-end;margin-bottom:12px}
+    .topbar a{color:var(--accent);text-decoration:none;font-size:14px}
+    h1{font-size:28px;margin:6px 0 6px;font-weight:700}
+    .subtitle{color:var(--muted);margin:0 0 18px}
+    .meta{margin:8px 0 18px}
+    .meta a{color:inherit;text-decoration:none;font-weight:600}
+    .links{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+    .links a{padding:8px 12px;border-radius:8px;border:1px solid #eee;background:#fafafa;text-decoration:none;color:var(--accent);font-weight:600;font-size:14px}
+    section{margin:22px 0;line-height:1.6}
+    h2{font-size:18px;margin:10px 0}
+    p{margin:10px 0}
+    .authors{display:flex;gap:8px;flex-wrap:wrap}
+    .authors a{color:inherit;text-decoration:none;color:#111}
+    .small{font-size:13px;color:var(--muted)}
+    .paper-block{padding:12px;border-left:3px solid #eee;background:#fafafa;border-radius:6px}
+    .return-top{display:block;margin-top:28px;text-decoration:none;color:var(--accent);font-weight:600}
+    footer{margin-top:42px;padding-top:12px;border-top:1px solid #f0f0f0;color:var(--muted);font-size:13px}
+    @media (max-width:640px){.wrap{padding:16px;margin:20px auto}}
+

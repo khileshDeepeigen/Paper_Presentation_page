@@ -5,109 +5,979 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Learning Massively Multitask World Models for Continuous Control — Replica</title>
-    <link rel="stylesheet" href="./styles.css">
+    <style>
+        :root {
+            /* --maxw: 800px; */
+            --muted: #666;
+            --accent: #0b76d1;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+            background: #fff;
+            color: #111;
+            text-align: center;
+        }
+
+        .main-container{
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: red;
+        }
+
+        .child-container{
+            width: 70vw;
+            height: 80vh;
+            background-color: green;
+        }
+        .wrap {
+            max-width: var(--maxw);
+            margin: 0 auto;
+            padding: 20px;
+            width: 100%;
+        }
+
+        /* Header Styles */
+        .site-header {
+            margin-bottom: 30px;
+        }
+
+        .back-link {
+            display: inline-block;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+
+        .mascot {
+            width: 120px;
+            margin: 20px auto;
+            display: block;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin: 10px 0;
+            font-weight: 700;
+            line-height: 1.3;
+            text-align: center;
+            max-width: 100%;
+        }
+
+        .authors {
+            font-size: 16px;
+            color: rgb(45, 100, 211);
+            margin: 15px 0;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .authors a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .institution {
+            margin: 5px 0;
+            color: var(--muted);
+        }
+
+        .equal-advising {
+            font-size: 12px;
+            color: var(--muted);
+            margin-bottom: 30px;
+        }
+
+        /* Links */
+        .links {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 25px 0 40px 0;
+        }
+
+        .links a {
+            padding: 10px 16px;
+            border-radius: 8px;
+            border: 1px solid #eee;
+            background: #131313;
+            text-decoration: none;
+            color: #f0f0f0;
+            font-weight: 600;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .links a:hover {
+            background: #222;
+            transform: translateY(-2px);
+        }
+
+        /* Video Cards Grid - First Page Specific */
+        .first-page-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            margin: 0 auto 40px auto;
+            max-width: 1200px;
+        }
+
+        .domain-card {
+            text-align: center;
+            width: 100%;
+        }
+
+        .domain-video-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            grid-template-rows: repeat(2, 1fr);
+            gap: 5px;
+            height: 200px;
+            width: 200px;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        .video-box {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .video-box video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .domain-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: #111;
+            margin: 5px 0;
+            line-height: 1.3;
+        }
+
+        .task-count {
+            font-size: 13px;
+            color: var(--muted);
+            margin: 0;
+        }
+
+        /* Divider */
+        .divider {
+            width: 100%;
+            max-width: 1200px;
+            height: 1px;
+            background: #e0e0e0;
+            margin: 30px auto;
+            border: none;
+        }
+
+        /* Massively Multitask Section */
+        .massively-section {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .massively-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #111;
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .massively-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            text-align: left;
+        }
+
+        .newt-badge {
+            color: rgb(0, 0, 0);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 14px;
+            white-space: nowrap;
+            height: fit-content;
+        }
+
+        .benchmark-badge {
+            color: rgb(21, 131, 215);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 14px;
+            white-space: nowrap;
+            height: fit-content;
+        }
+
+        .massively-text {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #111;
+            margin: 0;
+            flex: 1;
+        }
+
+        /* Abstract Section */
+        .abstract-section {
+            max-width: 900px;
+            margin: 80px auto 60px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .abstract-section h1 {
+            font-size: 32px;
+            margin-bottom: 25px;
+            color: #000;
+            font-weight: 800;
+        }
+
+        .abstract-section p {
+            font-size: 16px;
+            line-height: 1.8;
+            color: #000;
+            text-align: justify;
+            margin-top: 20px;
+            padding: 25px;
+            border-radius: 12px;
+            background: #f9f9f9;
+        }
+
+        /* New Environments Section */
+        .environments-section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #013366;
+            margin-bottom: 20px;
+        }
+
+        .section-subtitle {
+            font-size: 16px;
+            color: #333;
+            max-width: 900px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+
+        .video-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .video-gallery video {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 6px;
+            background: #000;
+            border: 1px solid #ccc;
+        }
+
+        /* Newt Section */
+        .newt-section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .newt-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1a4c8f;
+            margin-bottom: 15px;
+        }
+
+        .newt-desc {
+            max-width: 900px;
+            margin: 0 auto 30px;
+            font-size: 16px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .newt-container {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .newt-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        /* Benchmark Section */
+        .benchmark-section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .bench-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1a4c8f;
+            margin-bottom: 20px;
+        }
+
+        .bench-desc,
+        .bench-subdesc {
+            max-width: 850px;
+            margin: 0 auto 20px;
+            font-size: 15px;
+            color: #444;
+            line-height: 1.6;
+        }
+
+        .graph-container {
+            margin: 30px 0;
+            display: flex;
+            justify-content: center;
+        }
+
+        .graph-container img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        /* Open Loop Section */
+        .openloop-section {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        .openloop-video {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0 40px;
+        }
+
+        .openloop-video video {
+            width: 160px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 6px;
+        }
+
+        .paper-title {
+            font-size: 20px;
+            color: #222;
+            margin-bottom: 5px;
+        }
+
+        .paper-authors {
+            font-size: 15px;
+            color: #666;
+            margin: 10px 0;
+        }
+
+        .paper-link {
+            color: #1a4c8f;
+            font-size: 15px;
+            text-decoration: none;
+            display: inline-block;
+            margin: 10px 0;
+        }
+
+        .pages-count {
+            margin-bottom: 20px;
+            font-size: 14px;
+            color: #444;
+        }
+
+        .paper-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .paper-grid img {
+            width: 150px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .bottom-link {
+            display: inline-block;
+            margin: 25px 0 50px;
+            font-size: 16px;
+            color: #1a4c8f;
+            text-decoration: none;
+        }
+
+        /* Citation */
+        .citation-section {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .citation-section h2 {
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+
+        .citation-section pre {
+            background: #f5f5f5;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: left;
+            overflow-x: auto;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        /* Return to top */
+        .return-top {
+            display: block;
+            margin: 30px auto;
+            text-decoration: none;
+            color: var(--accent);
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #f0f0f0;
+            color: var(--muted);
+            font-size: 14px;
+            text-align: center;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .first-page-grid {
+                grid-template-columns: repeat(3, 1fr);
+                max-width: 900px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .wrap {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .authors {
+                font-size: 14px;
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .links {
+                gap: 8px;
+            }
+
+            .links a {
+                padding: 8px 12px;
+                font-size: 13px;
+            }
+
+            .first-page-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+
+            .domain-video-grid {
+                height: 180px;
+                width: 250px;
+            }
+
+            .massively-content {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .section-title,
+            .newt-title,
+            .bench-title {
+                font-size: 22px;
+            }
+
+            .abstract-section h1 {
+                font-size: 26px;
+            }
+
+            .video-gallery {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            }
+
+            .openloop-video video {
+                width: 140px;
+                height: 120px;
+            }
+
+            .paper-grid img {
+                width: 130px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 20px;
+            }
+
+            .mascot {
+                width: 100px;
+            }
+
+            .links {
+                justify-content: center;
+            }
+
+            .links a {
+                flex: 1;
+                min-width: 120px;
+                justify-content: center;
+            }
+
+            .first-page-grid {
+                grid-template-columns: 1fr;
+                max-width: 300px;
+            }
+
+            .domain-video-grid {
+                height: 200px;
+                width: 250px;
+            }
+
+            .video-gallery {
+                grid-template-columns: repeat(1, 1fr);
+            }
+
+            .openloop-video video {
+                width: 120px;
+                height: 100px;
+            }
+
+            .paper-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
 </head>
 
 <body>
+
+   
     <div class="wrap">
 
-        <header style="text-align:center; margin-top:20px;">
-            <div style="margin-bottom:10px;"><a href="#" style="color:#0b76d1; text-decoration:none; font-size:14px;">🏠
-                    More research</a></div>
+        <header class="site-header">
+            <a href="#" class="back-link">🏠 More research</a>
 
-            <img src="./images/newt.png" alt="Newt Mascot" style="width:120px; margin:10px auto; display:block;" />
+            <img src="./images/newt.png" alt="Newt Mascot" class="mascot" />
 
-            <h1 style="font-size:32px; font-weight:600; margin:10px 0;">Learning Massively Multitask World Models for
-                Continuous Control</h1>
+            <h1>Learning Massively Multitask World Models for Continuous Control</h1>
 
-            <div class="authors" style="font-size:18px; margin:6px 0;">
+            <div class="authors">
                 <a href="#">Nicklas Hansen</a>,
                 <a href="#">Hao Su*</a>,
                 <a href="#">Xiaolong Wang*</a>
             </div>
 
-            <div class="small" style="margin-top:4px;">UC San Diego</div>
-            <div class="small" style="margin-top:4px; font-size:12px;">*Equal advising</div>
+            <div class="institution">UC San Diego</div>
+            <div class="equal-advising">*Equal advising</div>
 
-            <div class="links" style="justify-content:center; margin-top:18px;">
-                <a href="#" style="display:flex; align-items:center; gap:6px;"><span>📄</span>Paper</a>
-                <a href="#" style="display:flex; align-items:center; gap:6px;"><span>💻</span>Slides</a>
-                <a href="#" style="display:flex; align-items:center; gap:6px;"><span>🧠</span>Code</a>
-                <a href="#" style="display:flex; align-items:center; gap:6px;"><span>⚙️</span>Checkpoints</a>
-                <a href="#" style="display:flex; align-items:center; gap:6px;"><span>🎞️</span>Demos</a>
+            <div class="links">
+                <a href="#"><span>📄</span>Paper</a>
+                <a href="#"><span>💻</span>Slides</a>
+                <a href="#"><span>🧠</span>Code</a>
+                <a href="#"><span>⚙️</span>Checkpoints</a>
+                <a href="#"><span>🎞️</span>Demos</a>
+            </div>
+
+            <!-- First Page Grid - 5 columns in first row -->
+            <div class="first-page-grid">
+                <div class="domain-card">
+                    <div class="domain-video-grid">
+                        <div class="video-box">
+                            <video src="video/finger-turn-hard.mp4" autoplay muted loop></video>
+                        </div>
+                        <div class="video-box">
+                            <video src="video/finger-turn-hard.mp4" autoplay muted loop></video>
+                        </div>
+                        <div class="video-box">
+                            <video src="video/finger-turn-hard.mp4" autoplay muted loop></video>
+                        </div>
+                        <div class="video-box">
+                            <video src="video/finger-turn-hard.mp4" autoplay muted loop></video>
+                        </div>
+                    </div>
+                    <p class="domain-name">DM Control</p>
+                    <p class="task-count">(21 tasks)</p>
+                </div>
+
+                <div class="domain-card">
+                    <div class="domain-video-grid">
+                        <div class="video-box">
+                            <video src="video/ms-pick-screwdriver.mp4" autoplay muted loop></video>
+                        </div>
+                        <div class="video-box">
+                            <video src="video/ms-poke-cube.mp4" autoplay muted loop></video>
+                        </div>
+                        <div class="video-box">
+                            <video src="video/finger-turn-hard.mp4" autoplay muted loop></video>
+                        </div>
+                        <div class="video-box">
+                            <video src="video/ms-pick-screwdriver.mp4" autoplay muted loop></video>
+                        </div>
+                    </div>
+                    <p class="domain-name">DM Control Ext.</p>
+                    <p class="task-count">(31 tasks)</p>
+                </div>
+
+                <div class="domain-card">
+                    <div class="domain-video-grid">
+                        <div class="video-box">
+                            <video src="video/highway.mp4" autoplay muted loop></video>
+                        </div>
+                        <div class="video-box">
+                            <video src="video/ms-poke-cube.mp4" autoplay muted loop></video>
+                        </div>
+                        <div class="video-box">
+                            <video src="video/finger-turn-hard.mp4" autoplay muted loop></video>
+                        </div>
+                        <div class="video-box">
+                            <video src="video/highway.mp4" autoplay muted loop></video>
+                        </div>
+                    </div>
+                    <p class="domain-name">Meta-World</p>
+                    <p class="task-count">(43 tasks)</p>
+                </div>
+
+                <div class="domain-card">
+                    <div class="domain-video-grid">
+                        <div class="video-box">
+                            <video src="video/ms-poke-cube.mp4" autoplay muted loop></video>
+                        </div>
+                        <div class="video-box">
+                            <video src="video/ms-poke-cube.mp4" autoplay muted loop></video>
+                        </div>
+                        <div class="video-box">
+                            <video src="video/lunarlander-takeoff.mp4" autoplay muted loop></video>
+                        </div>
+                        <div class="video-box">
+                            <video src="video/atari-assault.mp4" autoplay muted loop></video>
+                        </div>
+                    </div>
+                    <p class="domain-name">Maniskill3</p>
+                    <p class="task-count">(36 tasks)</p>
+                </div>
+
+                <div class="domain-card">
+                    <div class="domain-video-grid">
+                        <div class="video-box">
+                            <video src="video/landing.mp4" autoplay muted loop></video>
+                        </div>
+                        <div class="video-box">
+                            <video src="video/atari-assault.mp4" autoplay muted loop></video>
+                        </div>
+                        <div class="video-box">
+                            <video src="video/finger-turn-hard.mp4" autoplay muted loop></video>
+                        </div>
+                        <div class="video-box">
+                            <video src="video/atari-assault.mp4" autoplay muted loop></video>
+                        </div>
+                    </div>
+                    <p class="domain-name">MyoSuite</p>
+                    <p class="task-count">(6 tasks)</p>
+                </div>
+            </div>
+
+            <!-- Divider Line -->
+            <div class="divider"></div>
+
+            <!-- Second Row - 5 columns -->
+            <div class="first-page-grid">
+                <div class="domain-card">
+                    <div class="domain-video-grid">
+                        <div class="video-box">
+                            <video src="video/finger-turn-hard.mp4" autoplay muted loop></video>
+                        </div>
+                        <div class="video-box">
+                            <video src="video/finger-turn-hard.mp4" autoplay muted loop></video>
+                        </div>
+                        <div class="video-box">
+                            <video src="video/finger-turn-hard.mp4" autoplay muted loop></video>
+                        </div>
+                        <div class="video-box">
+                            <video src="video/finger-turn-hard.mp4" autoplay muted loop></video>
+                        </div>
+                    </div>
+                    <p class="domain-name">MiniHack</p>
+                    <p class="task-count">(13 tasks)</p>
+                </div>
+
+                <div class="domain-card">
+                    <div class="domain-video-grid">
+                        <div class="video-box">
+                            <video src="video/ms-pick-screwdriver.mp4" autoplay muted loop></video>
+                        </div>
+                        <div class="video-box">
+                            <video src="video/ms-poke-cube.mp4" autoplay muted loop></video>
+                        </div>
+                        <div class="video-box">
+                            <video src="video/finger-turn-hard.mp4" autoplay muted loop></video>
+                        </div>
+                        <div class="video-box">
+                            <video src="video/ms-pick-screwdriver.mp4" autoplay muted loop></video>
+                        </div>
+                    </div>
+                    <p class="domain-name">Brax</p>
+                    <p class="task-count">(8 tasks)</p>
+                </div>
+
+                <div class="domain-card">
+                    <div class="domain-video-grid">
+                        <div class="video-box">
+                            <video src="video/highway.mp4" autoplay muted loop></video>
+                        </div>
+                        <div class="video-box">
+                            <video src="video/ms-poke-cube.mp4" autoplay muted loop></video>
+                        </div>
+                        <div class="video-box">
+                            <video src="video/finger-turn-hard.mp4" autoplay muted loop></video>
+                        </div>
+                        <div class="video-box">
+                            <video src="video/highway.mp4" autoplay muted loop></video>
+                        </div>
+                    </div>
+                    <p class="domain-name">Echidna</p>
+                    <p class="task-count">(6 tasks)</p>
+                </div>
+
+                <div class="domain-card">
+                    <div class="domain-video-grid">
+                        <div class="video-box">
+                            <video src="video/ms-poke-cube.mp4" autoplay muted loop></video>
+                        </div>
+                        <div class="video-box">
+                            <video src="video/ms-poke-cube.mp4" autoplay muted loop></video>
+                        </div>
+                        <div class="video-box">
+                            <video src="video/lunarlander-takeoff.mp4" autoplay muted loop></video>
+                        </div>
+                        <div class="video-box">
+                            <video src="video/atari-assault.mp4" autoplay muted loop></video>
+                        </div>
+                    </div>
+                    <p class="domain-name">Open-Starcraft</p>
+                    <p class="task-count">(11 tasks)</p>
+                </div>
+
+                <div class="domain-card">
+                    <div class="domain-video-grid">
+                        <div class="video-box">
+                            <video src="video/landing.mp4" autoplay muted loop></video>
+                        </div>
+                        <div class="video-box">
+                            <video src="video/atari-assault.mp4" autoplay muted loop></video>
+                        </div>
+                        <div class="video-box">
+                            <video src="video/finger-turn-hard.mp4" autoplay muted loop></video>
+                        </div>
+                        <div class="video-box">
+                            <video src="video/atari-assault.mp4" autoplay muted loop></video>
+                        </div>
+                    </div>
+                    <p class="domain-name">Atari</p>
+                    <p class="task-count">(27 tasks)</p>
+                </div>
+            </div>
+
+            <!-- Massively Multitask Section -->
+            <div class="massively-section">
+                <h2 class="massively-title">Massively multitask RL</h2>
+                <div class="massively-content">
+                    <span class="benchmark-badge">MMBench</span>
+                    <p class="massively-text">
+                        Our proposed benchmark, <strong>MMBench</strong>, consists of 200 distinct tasks across 10 task
+                        domains, including 41 new tasks. We train a single agent,
+                        <span class="newt-badge">Newt</span>, via online interaction on all 200 tasks simultaneously.
+                    </p>
+                </div>
             </div>
         </header>
 
         <main>
-            <section id="abstract">
-                <h2>Abstract</h2>
-                <div class="paper-block">
-                    <p>General-purpose control demands agents that act across many tasks and embodiments, yet research
-                        on reinforcement learning (RL) for continuous control remains dominated by single-task or
-                        offline regimens, reinforcing a view that online RL does not scale. Inspired by the foundation
-                        model recipe (large-scale pretraining followed by light RL) we ask whether a single agent can be
-                        trained on hundreds of tasks with online interaction.</p>
+            <!-- Abstract Section -->
+            <div class="abstract-section">
+                <h1>Abstract</h1>
+                <p>
+                    General-purpose control demands agents that act across many tasks and embodiments, yet research on
+                    reinforcement learning (RL) for continuous control remains dominated by single-task or offline
+                    regimens, reinforcing a view that online RL does not scale. Inspired by the foundation model recipe
+                    (large-scale pretraining followed by light RL) we ask whether a single agent can be trained on
+                    hundreds of tasks with online interaction. To accelerate research in this direction, we introduce a
+                    new benchmark with 200 diverse tasks spanning many domains and embodiments, each with language
+                    instructions, demonstrations, and optionally image observations. We then present Newt, a
+                    language-conditioned multitask world model that is first pretrained on demonstrations to acquire
+                    task-aware representations and action priors, and then jointly optimized with online interaction
+                    across all tasks. Experiments show that Newt yields better multitask performance and data-efficiency
+                    than a set of strong baselines, exhibits strong open-loop control, and enables rapid adaptation to
+                    unseen tasks. We release our environments, demonstrations, code for training and evaluation, as well
+                    as 200+ checkpoints.
+                </p>
+            </div>
 
-                    <p>To accelerate research in this direction, we introduce a new benchmark with 200 diverse tasks
-                        spanning many domains and embodiments, each with language instructions, demonstrations, and
-                        optionally image observations. We then present Newt, a language-conditioned multitask world
-                        model that is first pretrained on demonstrations to acquire task-aware representations and
-                        action priors, and then jointly optimized with online interaction across all tasks.</p>
+            <!-- New Environments Section -->
+            <div class="environments-section">
+                <h2 class="section-title">Brand-New Environments</h2>
+                <p class="section-subtitle">
+                    <b>MiniArcade.</b> As part of MMBench, we release a suite of brand-new environments which we dub All
+                    tasks have well-defined observations, actions, and rewards, and come with demonstrations and
+                    language instructions.
+                </p>
 
-                    <p>Experiments show that Newt yields better multitask performance and data-efficiency than a set of
-                        strong baselines, exhibits strong open-loop control, and enables rapid adaptation to unseen
-                        tasks. We release our environments, demonstrations, code for training and evaluation, as well as
-                        200+ checkpoints.</p>
+                <div class="video-gallery">
+                    <video src="video/ms-poke-cube.mp4" autoplay muted loop></video>
+                    <video src="video/lunarlander-takeoff.mp4" autoplay muted loop></video>
+                    <video src="video/landing.mp4" autoplay muted loop></video>
+                    <video src="video/atari-assault.mp4" autoplay muted loop></video>
+                    <video src="video/finger-turn-hard.mp4" autoplay muted loop></video>
+                    <video src="video/atari-assault.mp4" autoplay muted loop></video>
+                    <video src="video/landing.mp4" autoplay muted loop></video>
+                    <video src="video/highway.mp4" autoplay muted loop></video>
                 </div>
-            </section>
+            </div>
 
-            <section id="environments">
-                <h2>Brand-New Environments</h2>
-                <p><strong>MiniArcade.</strong> As part of MMBench, we release a suite of brand-new environments which
-                    we dub MiniArcade. All tasks have well-defined observations, actions, and rewards, and come with
-                    demonstrations and language instructions.</p>
-            </section>
-
-            <section id="newt">
-                <h2>Newt: A Massively Multitask World Model</h2>
-                <p><strong>Method.</strong> Our agent iteratively collects data via multitask environment interaction,
+            <!-- Newt Section -->
+            <div class="newt-section">
+                <h2 class="newt-title">Newt: A Massively Multitask World Model</h2>
+                <p class="newt-desc">
+                    <b>Method.</b> Our agent (🦎) iteratively collects data via multitask environment (🌍) interaction,
                     and optimizes its world model on the collected data. The world model takes a state vector, language
-                    instruction, and optionally RGB observations as input, and outputs actions via planning.</p>
-            </section>
-
-            <section id="benchmarking">
-                <h2>Benchmarking</h2>
-                <p>Massively multitask RL. Average score when training a single state-based agent via online interaction
-                    on all 200 tasks from MMBench. Newt compares favorably to a set of strong baselines including
-                    behavior cloning, PPO, and FastTD3. Score is normalized to [0, 1] for each task.</p>
-
-                <p>Per-domain performance. Average score of the same massively multitask agents as previously, but with
-                    scores separated by task domain. Our results demonstrate that Newt is more data-efficient and
-                    achieves a higher overall performance compared to PPO and FastTD3. However, rate of improvement with
-                    RL varies by domain. Developing methods that yield more consistent improvement across tasks will be
-                    important for the next generation of large-scale RL methods.</p>
-            </section>
-
-            <section id="openloop">
-                <h2>Open-Loop Control</h2>
-                <p><strong>Capabilities.</strong> Our multitask world model exhibits strong open-loop control. It is
-                    capable of planning of up to 48 consecutive timesteps and perform a variety of (seen) tasks without
-                    any environment feedback.</p>
-            </section>
-
-            <section id="paper">
-                <h2>Paper</h2>
-                <div class="paper-block">
-                    <p><strong>Learning Massively Multitask World Models for Continuous Control</strong><br>Nicklas
-                        Hansen, Hao Su, Xiaolong Wang</p>
-                    <p><a href="https://arxiv.org/abs/2511.19584" target="_blank" rel="noopener">View on arXiv (43
-                            pages)</a></p>
+                    instruction, and optionally RGB observations as input, and outputs actions via planning.
+                </p>
+                <div class="newt-container">
+                    <img src="/images/img.png" alt="Newt Architecture Diagram">
                 </div>
-            </section>
+            </div>
 
-            <section id="citation">
-                <h2>Citation</h2>
-                <pre class="small">@misc{Hansen2025Newt,
+            <!-- Benchmark Section -->
+            <div class="benchmark-section">
+                <h2 class="bench-title">Benchmarking</h2>
+                <p class="bench-desc">
+                    <b>Massively multitask RL.</b> Average score when training a <i>single</i> state-based agent via
+                    online interaction on all 200 tasks from MMBench. Newt compares favorably to a set of strong
+                    baselines including behavior cloning, PPO, and FastTD3. <i>Score is normalized to [0, 1] for each
+                        task.</i>
+                </p>
+                <div class="graph-container">
+                    <img src="/images/grp1.png" alt="Benchmark Graph">
+                </div>
+                <p class="bench-subdesc">
+                    <b>Per-domain performance.</b> Average score of the same massively multitask agents as previously,
+                    but with scores separated by task domain. Our results demonstrate that Newt is more data-efficient
+                    and achieves a higher overall performance compared to PPO and FastTD3. However, rate of improvement
+                    with RL varies by domain.
+                </p>
+                <div class="graph-container">
+                    <img src="/images/3.png" alt="Per-domain Performance Graph">
+                </div>
+            </div>
+
+            <!-- Open Loop Section -->
+            <div class="openloop-section">
+                <h2 class="section-title">Open-Loop Control</h2>
+                <p class="section-subtitle">
+                    <b>Capabilities.</b> Our multitask world model exhibits strong open-loop control. It is capable of
+                    planning of up to 48 consecutive timesteps and perform a variety of (seen) tasks without <i>any</i>
+                    environment feedback.
+                </p>
+                <div class="openloop-video">
+                    <video src="video/ms-poke-cube.mp4" autoplay muted loop></video>
+                    <video src="video/ms-poke-cube.mp4" autoplay muted loop></video>
+                    <video src="video/lunarlander-takeoff.mp4" autoplay muted loop></video>
+                    <video src="video/atari-assault.mp4" autoplay muted loop></video>
+                    <video src="video/landing.mp4" autoplay muted loop></video>
+                    <video src="video/atari-assault.mp4" autoplay muted loop></video>
+
+            </div>
+
+            <hr class="divider">
+
+            <h2 class="section-title">Paper</h2>
+            <p class="paper-title">Learning Massively Multitask World Models for Continuous Control</p>
+            <div class="paper-authors">Nicklas Hansen, Hao Su, Xiaolong Wang</div>
+            <a class="paper-link" href="#" target="_blank">arXiv preprint, 2025</a>
+            <div class="pages-count">43 pages</div>
+
+            <div class="paper-grid">
+                <img src="/images/9.png" alt="Paper Figure">
+                <img src="/images/p.png" alt="Paper Figure">
+                <img src="/images/9.png" alt="Paper Figure">
+                <img src="/images/p.png" alt="Paper Figure">
+                <img src="/images/9.png" alt="Paper Figure">
+                <img src="/images/p.png" alt="Paper Figure">
+             
+            </div>
+
+            <a class="bottom-link" href="#" target="_blank">View on arXiv</a>
+    </div>
+
+    <!-- Citation Section -->
+    <div class="citation-section">
+        <h2>Citation</h2>
+        <pre>@misc{Hansen2025Newt,
   title={Learning Massively Multitask World Models for Continuous Control},
   author={Nicklas Hansen and Hao Su and Xiaolong Wang},
   year={2025},
@@ -116,16 +986,15 @@
   primaryClass={cs.LG},
   url={https://arxiv.org/abs/2511.19584},
 }</pre>
-            </section>
+    </div>
 
-            <a class="return-top" href="#top">Return to top ↑</a>
+    <a class="return-top" href="#top">Return to top ↑</a>
+    </main>
 
-        </main>
-
-        <footer>
-            <p>Website based on <a href="https://www.tdmpc2.com" target="_blank" rel="noopener">TD-MPC2</a> and <a
-                    href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a>.</p>
-        </footer>
+    <footer>
+        <p>Website based on <a href="https://www.tdmpc2.com" target="_blank" rel="noopener">TD-MPC2</a> and <a
+                href="https://nerfies.github.io" target="_blank" rel="noopener">Nerfies</a>.</p>
+    </footer>
     </div>
 
     <script>
@@ -138,6 +1007,20 @@
                 if (target) target.scrollIntoView({ behavior: 'smooth' });
             });
         });
+
+        // Pause videos when they're not in viewport for performance
+        const videos = document.querySelectorAll('video');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.play();
+                } else {
+                    entry.target.pause();
+                }
+            });
+        }, { threshold: 0.5 });
+
+        videos.forEach(video => observer.observe(video));
     </script>
 </body>
 
